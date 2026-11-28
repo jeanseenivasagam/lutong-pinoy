@@ -298,16 +298,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               Play Android app.
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <a
-                href={siteConfig.playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--primary"
-                style={{ textDecoration: 'none' }}
-              >
-                Get the Real Android App on Google Play
-                <ExternalLink size={15} />
-              </a>
+              {siteConfig.showPlayBadge && (
+                <a
+                  href={siteConfig.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--primary"
+                  style={{ textDecoration: 'none' }}
+                >
+                  Get the Real Android App on Google Play
+                  <ExternalLink size={15} />
+                </a>
+              )}
               <button
                 type="button"
                 className="btn btn--outlined"

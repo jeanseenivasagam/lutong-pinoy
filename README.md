@@ -7,8 +7,9 @@ An offline-capable, responsive web demo recreating the native Kotlin/Jetpack Com
 - `/app` — Standalone app-only view (installable offline PWA)
 
 ## Updating the Google Play Store Link & Official Badge
-1. **Play Store URL**: Edit line 4 (`playStoreUrl`) in `site.config.json`.
-2. **Official Google Play Badge**: Drop the official `google-play-badge.svg` (or `google-play-badge.png`) into `public/`. The top banner automatically replaces the temporary placeholder button as soon as that file is present.
+1. **Show / Hide Badge**: Edit line 4 (`showPlayBadge`) in `site.config.json` (`false` while in closed testing, `true` once live on Google Play).
+2. **Play Store URL**: Edit line 5 (`playStoreUrl`) in `site.config.json`.
+3. **Official Google Play Badge**: Located at `public/google-play-badge.png` (also supports `public/google-play-badge.svg`).
 
 ## Adding a New Device Preset
 Add an entry to the `devices` array in `devices.json`:

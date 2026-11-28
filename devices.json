@@ -7,8 +7,8 @@
       "category": "phone",
       "width": 360,
       "height": 780,
-      "bezelRadius": 44,
-      "screenRadius": 32,
+      "bezelRadius": 48,
+      "screenRadius": 36,
       "cameraStyle": "punch-hole"
     },
     {
@@ -17,8 +17,8 @@
       "category": "phone",
       "width": 390,
       "height": 844,
-      "bezelRadius": 48,
-      "screenRadius": 36,
+      "bezelRadius": 54,
+      "screenRadius": 42,
       "cameraStyle": "pill"
     },
     {
@@ -27,8 +27,8 @@
       "category": "phone",
       "width": 430,
       "height": 932,
-      "bezelRadius": 52,
-      "screenRadius": 40,
+      "bezelRadius": 56,
+      "screenRadius": 44,
       "cameraStyle": "punch-hole"
     },
     {
@@ -38,7 +38,7 @@
       "width": 800,
       "height": 1280,
       "bezelRadius": 34,
-      "screenRadius": 20,
+      "screenRadius": 22,
       "cameraStyle": "bezel-dot"
     },
     {
@@ -48,7 +48,7 @@
       "width": 834,
       "height": 1194,
       "bezelRadius": 34,
-      "screenRadius": 20,
+      "screenRadius": 22,
       "cameraStyle": "bezel-dot"
     },
     {
@@ -57,7 +57,7 @@
       "category": "foldable",
       "width": 280,
       "height": 653,
-      "bezelRadius": 36,
+      "bezelRadius": 38,
       "screenRadius": 26,
       "cameraStyle": "punch-hole",
       "foldState": "folded",
@@ -69,8 +69,8 @@
       "category": "foldable",
       "width": 673,
       "height": 841,
-      "bezelRadius": 32,
-      "screenRadius": 20,
+      "bezelRadius": 34,
+      "screenRadius": 22,
       "cameraStyle": "punch-hole",
       "foldState": "unfolded",
       "foldToggleToId": "foldable-cover",
@@ -82,8 +82,8 @@
       "category": "foldable",
       "width": 412,
       "height": 914,
-      "bezelRadius": 46,
-      "screenRadius": 34,
+      "bezelRadius": 50,
+      "screenRadius": 38,
       "cameraStyle": "punch-hole",
       "foldState": "unfolded",
       "foldToggleToId": "foldable-cover",
