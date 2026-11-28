@@ -3,7 +3,7 @@ import siteConfig from '../../site.config.json';
 
 interface ComingSoonPlayBadgeProps {
   size?: 'sm' | 'md';
-  popoverAlign?: 'center' | 'right';
+  popoverAlign?: 'left' | 'center' | 'right';
 }
 
 const CLOSED_TESTING_NOTE =
@@ -16,7 +16,7 @@ const CLOSED_TESTING_NOTE =
  */
 export const ComingSoonPlayBadge: React.FC<ComingSoonPlayBadgeProps> = ({
   size = 'md',
-  popoverAlign = 'center'
+  popoverAlign = 'left'
 }) => {
   const [open, setOpen] = useState(false);
   const [badgeStep, setBadgeStep] = useState<'png' | 'svg' | 'fallback'>('png');
@@ -69,7 +69,6 @@ export const ComingSoonPlayBadge: React.FC<ComingSoonPlayBadgeProps> = ({
         aria-expanded={open}
         aria-label="Coming Soon on Google Play — Currently in 14-day closed testing"
       >
-        {/* Crisp Google Play multi-color triangle SVG */}
         <svg
           className="gp-play-triangle"
           viewBox="0 0 24 26"

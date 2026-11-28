@@ -1473,49 +1473,139 @@
   min-height: 100%;
   height: 100%;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  position: relative;
   overflow-y: auto;
   overflow-x: hidden;
   background: #FFFFFF;
   color: #1F1916;
 }
 
-.showcase-glow {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.showcase-glow--warm {
-  width: 520px;
-  height: 520px;
-  top: -160px;
-  left: -140px;
-  background: radial-gradient(circle, rgba(200, 75, 22, 0.07) 0%, transparent 72%);
-}
-
-.showcase-glow--sage {
-  width: 480px;
-  height: 480px;
-  top: 120px;
-  right: -140px;
-  background: radial-gradient(circle, rgba(71, 102, 73, 0.07) 0%, transparent 72%);
-}
-
-/* Floating Frosted-Glass Control Dock (zero duplicate branding) */
-.showcase-dock-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  flex-shrink: 0;
+/* Balanced Two-Column Desktop Showcase (max-w-7xl mx-auto) */
+.showcase-layout {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
   display: flex;
-  justify-content: center;
-  padding: 12px 16px 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 65%, rgba(255, 255, 255, 0) 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.showcase-left {
+  display: contents;
+}
+
+.showcase-intro {
+  order: 1;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.showcase-right {
+  order: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.showcase-dev-wrap {
+  order: 3;
+  width: 100%;
+  max-width: 560px;
+}
+
+@media (min-width: 1024px) {
+  .showcase-layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+    align-items: center;
+    gap: 44px;
+    padding: 28px 40px;
+  }
+
+  .showcase-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .showcase-intro,
+  .showcase-dev-wrap {
+    order: unset;
+    max-width: none;
+  }
+
+  .showcase-right {
+    order: unset;
+    min-width: 0;
+    justify-content: center;
+    padding: 18px 20px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #FAF6F1 0%, #F4ECE3 100%);
+    border: 1px solid #EFE7DE;
+  }
+}
+
+.showcase-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.showcase-brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid #EAE2D8;
+  box-shadow: 0 4px 12px rgba(31, 25, 22, 0.08);
+  flex-shrink: 0;
+}
+
+.showcase-demo-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--lp-primary-container);
+  color: var(--lp-on-primary-container);
+  margin-bottom: 4px;
+}
+
+.showcase-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1F1916;
+  letter-spacing: -0.015em;
+}
+
+.showcase-pitch {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #4D3F37;
+}
+
+.showcase-play-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 2px;
 }
 
 .showcase-dock {
@@ -1525,14 +1615,12 @@
   justify-content: center;
   gap: 6px;
   padding: 6px 8px;
-  border-radius: 16px;
+  border-radius: 15px;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #EAE3DB;
-  box-shadow:
-    0 6px 24px rgba(31, 25, 22, 0.06),
-    0 1px 2px rgba(31, 25, 22, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #E8DFD5;
+  box-shadow: 0 4px 14px rgba(31, 25, 22, 0.05);
 }
 
 .dock-segment {
@@ -2091,6 +2179,10 @@
   text-align: left;
 }
 
+.gp-popover--left {
+  left: 0;
+}
+
 .gp-popover--center {
   left: 50%;
   transform: translateX(-50%);
@@ -2120,38 +2212,23 @@
 /* ============================================================
    DEMO DISCLAIMER & DEVELOPER ATTRIBUTION CARD (#FFFFFF canvas)
    ============================================================ */
-.showcase-cta-block {
-  width: 100%;
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-  margin-top: 8px;
-  padding: 4px 12px 0;
-}
-
 .showcase-disclaimer {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.55;
-  color: #5C4B42;
-  max-width: 560px;
+  color: #6B594F;
 }
 
 .dev-card {
   width: 100%;
-  max-width: 640px;
-  margin-top: 28px;
-  padding: 22px 24px;
-  border-radius: 20px;
+  padding: 18px 20px;
+  border-radius: 18px;
   background: #FFFFFF;
-  border: 1px solid #EAE3DB;
-  box-shadow: 0 6px 24px rgba(31, 25, 22, 0.05);
+  border: 1px solid #E9E1D8;
+  box-shadow: 0 4px 18px rgba(31, 25, 22, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .dev-card__header {
@@ -2160,20 +2237,16 @@
   gap: 14px;
 }
 
-.dev-card__avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--lp-primary) 0%, #9E360C 100%);
-  color: #FFFFFF;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.dev-card__photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #FAF3EB;
+  border: 2px solid #E8DDD2;
+  box-shadow: 0 2px 8px rgba(31, 25, 22, 0.08);
   flex-shrink: 0;
-  letter-spacing: 0.02em;
 }
 
 .dev-card__identity {
@@ -2181,7 +2254,7 @@
 }
 
 .dev-card__eyebrow {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--lp-primary);
@@ -2191,7 +2264,7 @@
 .dev-card__name {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   color: #1F1916;
   line-height: 1.2;
@@ -2199,22 +2272,22 @@
 
 .dev-card__role {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #6B594F;
 }
 
 .dev-card__contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .dev-contact-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 6px 4px 12px;
-  border-radius: 11px;
+  padding: 3px 5px 3px 11px;
+  border-radius: 10px;
   background: #FAF7F3;
   border: 1px solid #EBE3DA;
   max-width: 100%;
@@ -2229,10 +2302,10 @@
 .dev-contact-chip__link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: #1F1916;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2245,9 +2318,9 @@
 }
 
 .dev-contact-chip__copy {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
   border: none;
   background: transparent;
   color: #6B594F;
@@ -2264,23 +2337,24 @@
 }
 
 .dev-card__socials {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid #F1ECE6;
 }
 
 .dev-social-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 8px 13px;
+  padding: 8px 10px;
   border-radius: 10px;
   background: #FFFFFF;
   border: 1px solid #E5DDD3;
   color: #231A15;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
@@ -2291,17 +2365,4 @@
   border-color: var(--lp-primary);
   color: var(--lp-primary);
   transform: translateY(-1px);
-}
-
-@media (max-width: 520px) {
-  .dev-card {
-    padding: 18px 16px;
-  }
-  .dev-card__socials {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .dev-social-btn {
-    justify-content: center;
-  }
 }

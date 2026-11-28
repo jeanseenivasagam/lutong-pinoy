@@ -34,6 +34,12 @@ export const LutongPinoyAppShell: React.FC = () => {
   const { loading, error, ringingTimerLabels, stopTimerChime, toastMessage } = useDemoStore();
   const [stack, setStack] = useState<AppScreen[]>([{ name: 'home' }]);
 
+  // When embedded inside the "/" showcase iframe (?embedded=1), the single Google Play
+  // badge is rendered in the left showcase column so it never duplicates inside the bezel.
+  const isEmbeddedShowcase =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('embedded') === '1';
+
   const current = stack[stack.length - 1];
   const isTopLevel =
     current.name === 'home' ||
@@ -61,8 +67,8 @@ export const LutongPinoyAppShell: React.FC = () => {
 
   return (
     <div className="app-viewport">
-      {/* Persistent Top Google Play Banner (never overlaps app header or content) */}
-      <GooglePlayBanner compact />
+      {/* Persistent Top Google Play Banner on standalone /app route */}
+      {!isEmbeddedShowcase && <GooglePlayBanner compact />}
 
       {/* Global Floating Stop Chime Banner when any timer finishes */}
       {ringingTimerLabels.length > 0 && (
