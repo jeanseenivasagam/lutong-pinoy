@@ -1,0 +1,93 @@
+{
+  "defaultDeviceId": "phone-standard",
+  "devices": [
+    {
+      "id": "phone-compact",
+      "name": "Compact Phone",
+      "category": "phone",
+      "width": 360,
+      "height": 780,
+      "bezelRadius": 44,
+      "screenRadius": 32,
+      "cameraStyle": "punch-hole"
+    },
+    {
+      "id": "phone-standard",
+      "name": "Standard Phone",
+      "category": "phone",
+      "width": 390,
+      "height": 844,
+      "bezelRadius": 48,
+      "screenRadius": 36,
+      "cameraStyle": "pill"
+    },
+    {
+      "id": "phone-large",
+      "name": "Large Phone",
+      "category": "phone",
+      "width": 430,
+      "height": 932,
+      "bezelRadius": 52,
+      "screenRadius": 40,
+      "cameraStyle": "punch-hole"
+    },
+    {
+      "id": "tablet-8",
+      "name": "8\" Tablet",
+      "category": "tablet",
+      "width": 800,
+      "height": 1280,
+      "bezelRadius": 34,
+      "screenRadius": 20,
+      "cameraStyle": "bezel-dot"
+    },
+    {
+      "id": "tablet-11",
+      "name": "11\" Tablet",
+      "category": "tablet",
+      "width": 834,
+      "height": 1194,
+      "bezelRadius": 34,
+      "screenRadius": 20,
+      "cameraStyle": "bezel-dot"
+    },
+    {
+      "id": "foldable-cover",
+      "name": "Foldable (Cover)",
+      "category": "foldable",
+      "width": 280,
+      "height": 653,
+      "bezelRadius": 36,
+      "screenRadius": 26,
+      "cameraStyle": "punch-hole",
+      "foldState": "folded",
+      "foldToggleToId": "foldable-unfolded"
+    },
+    {
+      "id": "foldable-unfolded",
+      "name": "Foldable (Unfolded)",
+      "category": "foldable",
+      "width": 673,
+      "height": 841,
+      "bezelRadius": 32,
+      "screenRadius": 20,
+      "cameraStyle": "punch-hole",
+      "foldState": "unfolded",
+      "foldToggleToId": "foldable-cover",
+      "hasCenterCrease": true
+    },
+    {
+      "id": "foldable-flip",
+      "name": "Flip Phone",
+      "category": "foldable",
+      "width": 412,
+      "height": 914,
+      "bezelRadius": 46,
+      "screenRadius": 34,
+      "cameraStyle": "punch-hole",
+      "foldState": "unfolded",
+      "foldToggleToId": "foldable-cover",
+      "hasHorizontalCrease": true
+    }
+  ]
+}
