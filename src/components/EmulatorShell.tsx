@@ -29,8 +29,8 @@ export const EmulatorShell: React.FC = () => {
   const [deviceId, setDeviceId] = useState<string>(devicesConfig.defaultDeviceId);
   const [landscape, setLandscape] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
-  const [stageSize, setStageSize] = useState({ width: 720, height: 680 });
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 960, height: 820 });
+  const canvasRef = useRef<HTMLDivElement | null>(null);
 
   const device = useMemo(
     () => ALL_DEVICES.find((d) => d.id === deviceId) ?? ALL_DEVICES[0],
@@ -43,15 +43,16 @@ export const EmulatorShell: React.FC = () => {
   const frameHeight = screenHeight + BEZEL_PADDING * 2;
 
   useEffect(() => {
-    const el = stageRef.current;
+    const el = canvasRef.current;
     if (!el) return;
     const update = () => {
       const rect = el.getBoundingClientRect();
       const isDesktop = window.innerWidth >= 1024;
-      const maxH = isDesktop
-        ? Math.max(520, Math.min(window.innerHeight - 138, 760))
-        : Math.max(460, Math.min(window.innerHeight - 160, 680));
-      setStageSize({ width: rect.width, height: maxH });
+      const availW = Math.max(240, rect.width - 16);
+      const availH = isDesktop
+        ? Math.max(360, rect.height - 12)
+        : Math.max(480, Math.min(window.innerHeight - 140, 740));
+      setCanvasSize({ width: availW, height: availH });
     };
     update();
     const observer = new ResizeObserver(update);
@@ -64,10 +65,8 @@ export const EmulatorShell: React.FC = () => {
   }, []);
 
   const scale = useMemo(() => {
-    const availW = Math.max(160, stageSize.width - 24);
-    const availH = Math.max(240, stageSize.height - 12);
-    return Math.min(1, availW / frameWidth, availH / frameHeight);
-  }, [stageSize, frameWidth, frameHeight]);
+    return Math.min(1, canvasSize.width / frameWidth, canvasSize.height / frameHeight);
+  }, [canvasSize, frameWidth, frameHeight]);
 
   const scaledHeight = Math.round(frameHeight * scale);
   const scaledWidth = Math.round(frameWidth * scale);
@@ -121,8 +120,8 @@ export const EmulatorShell: React.FC = () => {
   return (
     <div className="showcase-page">
       <div className="showcase-layout">
-        {/* LEFT COLUMN (~38%): App Pitch, SINGLE Google Play Badge + Disclaimer, Developer Card */}
-        <div className="showcase-left">
+        {/* COMPACT LEFT SIDEBAR (~26-28% width, 336px): App Overview, SINGLE Play Badge, Developer Card */}
+        <aside className="showcase-left">
           <div className="showcase-intro">
             <div className="showcase-brand-row">
               <img
@@ -137,8 +136,8 @@ export const EmulatorShell: React.FC = () => {
             </div>
 
             <p className="showcase-pitch">
-              Cook 110 authentic Filipino dishes with a flexible weekly meal planner, smart
-              Palengke grocery consolidation, and hands-free step-by-step Cooking Mode.
+              110 authentic Filipino recipes with a flexible weekly meal planner, smart Palengke
+              grocery list, and hands-free Cooking Mode.
             </p>
 
             {/* STRICTLY SINGLE Google Play Badge on the entire screen */}
@@ -155,10 +154,11 @@ export const EmulatorShell: React.FC = () => {
           <div className="showcase-dev-wrap">
             <DeveloperProfileCard />
           </div>
-        </div>
+        </aside>
 
-        {/* RIGHT COLUMN (~62%): Compact Device Switcher + Realistic Hardware Mockup */}
-        <div className="showcase-right" ref={stageRef}>
+        {/* EXPANSIVE RIGHT DEVICE STAGE (~72-74% width, full viewport height) */}
+        <main className="showcase-right">
+          {/* Sleek Single-Row Compact Device Toolbar (h ~40px) */}
           <div className="showcase-dock" role="toolbar" aria-label="Device preview controls">
             <div className="dock-segment" role="group" aria-label="Device category">
               <button
@@ -166,7 +166,7 @@ export const EmulatorShell: React.FC = () => {
                 className={`dock-segment__btn ${device.category === 'phone' ? 'dock-segment__btn--active' : ''}`}
                 onClick={() => switchCategory('phone')}
               >
-                <Smartphone size={14} />
+                <Smartphone size={13} />
                 <span>Phone</span>
               </button>
               <button
@@ -174,7 +174,7 @@ export const EmulatorShell: React.FC = () => {
                 className={`dock-segment__btn ${device.category === 'tablet' ? 'dock-segment__btn--active' : ''}`}
                 onClick={() => switchCategory('tablet')}
               >
-                <Tablet size={14} />
+                <Tablet size={13} />
                 <span>Tablet</span>
               </button>
               <button
@@ -182,7 +182,7 @@ export const EmulatorShell: React.FC = () => {
                 className={`dock-segment__btn ${device.category === 'foldable' ? 'dock-segment__btn--active' : ''}`}
                 onClick={() => switchCategory('foldable')}
               >
-                <FoldHorizontal size={14} />
+                <FoldHorizontal size={13} />
                 <span>Foldable</span>
               </button>
             </div>
@@ -203,7 +203,7 @@ export const EmulatorShell: React.FC = () => {
             >
               {categoryDevices.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.name} · {d.width}×{d.height}
+                  {d.name} ({d.width}×{d.height})
                 </option>
               ))}
             </select>
@@ -214,7 +214,7 @@ export const EmulatorShell: React.FC = () => {
               onClick={() => setLandscape((v) => !v)}
               title="Rotate Portrait / Landscape"
             >
-              <RotateCw size={14} />
+              <RotateCw size={13} />
               <span className="dock-btn__label">{landscape ? 'Landscape' : 'Portrait'}</span>
             </button>
 
@@ -225,7 +225,7 @@ export const EmulatorShell: React.FC = () => {
                 onClick={handleFoldToggle}
                 title="Toggle Fold / Unfold"
               >
-                <UnfoldHorizontal size={14} />
+                <UnfoldHorizontal size={13} />
                 <span>{device.foldState === 'folded' ? 'Unfold' : 'Fold'}</span>
               </button>
             )}
@@ -236,7 +236,7 @@ export const EmulatorShell: React.FC = () => {
               onClick={handleResetDemo}
               title="Reset all demo data in localStorage"
             >
-              <RotateCcw size={14} />
+              <RotateCcw size={13} />
               <span className="dock-btn__label">Reset</span>
             </button>
 
@@ -246,115 +246,118 @@ export const EmulatorShell: React.FC = () => {
               onClick={openFullApp}
               title="Open standalone app without device frame"
             >
-              <Maximize2 size={13} />
+              <Maximize2 size={12} />
               <span>Full App</span>
             </a>
           </div>
 
-          <div
-            className="device-scaled-box"
-            style={{ width: scaledWidth, height: scaledHeight }}
-          >
+          {/* Maximized Dynamic Auto-Fit Mockup Canvas */}
+          <div className="showcase-canvas" ref={canvasRef}>
             <div
-              className="device-frame-scaler"
-              style={{
-                width: frameWidth,
-                height: frameHeight,
-                transform: `scale(${scale})`
-              }}
+              className="device-scaled-box"
+              style={{ width: scaledWidth, height: scaledHeight }}
             >
               <div
-                className={`hw-chassis ${isTablet ? 'hw-chassis--tablet' : 'hw-chassis--phone'}`}
+                className="device-frame-scaler"
                 style={{
                   width: frameWidth,
                   height: frameHeight,
-                  borderRadius: device.bezelRadius
+                  transform: `scale(${scale})`
                 }}
               >
-                {!landscape ? (
-                  <>
-                    <span className="hw-btn hw-btn--vol-up" aria-hidden="true" />
-                    <span className="hw-btn hw-btn--vol-down" aria-hidden="true" />
-                    <span className="hw-btn hw-btn--power" aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    <span className="hw-btn-top hw-btn-top--vol-up" aria-hidden="true" />
-                    <span className="hw-btn-top hw-btn-top--vol-down" aria-hidden="true" />
-                    <span className="hw-btn-top hw-btn-top--power" aria-hidden="true" />
-                  </>
-                )}
-
-                {showVerticalCrease && (
-                  <>
-                    <span className="hw-hinge-cap hw-hinge-cap--top" aria-hidden="true" />
-                    <span className="hw-hinge-cap hw-hinge-cap--bottom" aria-hidden="true" />
-                  </>
-                )}
-                {showHorizontalCrease && (
-                  <>
-                    <span className="hw-hinge-cap hw-hinge-cap--left" aria-hidden="true" />
-                    <span className="hw-hinge-cap hw-hinge-cap--right" aria-hidden="true" />
-                  </>
-                )}
-
-                {device.cameraStyle === 'bezel-dot' && (
-                  <div className="hw-cutout hw-cutout--bezel-dot" aria-hidden="true" />
-                )}
-
                 <div
-                  className="hw-screen"
+                  className={`hw-chassis ${isTablet ? 'hw-chassis--tablet' : 'hw-chassis--phone'}`}
                   style={{
-                    borderRadius: device.screenRadius,
-                    clipPath: `inset(0 round ${device.screenRadius}px)`
+                    width: frameWidth,
+                    height: frameHeight,
+                    borderRadius: device.bezelRadius
                   }}
                 >
+                  {!landscape ? (
+                    <>
+                      <span className="hw-btn hw-btn--vol-up" aria-hidden="true" />
+                      <span className="hw-btn hw-btn--vol-down" aria-hidden="true" />
+                      <span className="hw-btn hw-btn--power" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      <span className="hw-btn-top hw-btn-top--vol-up" aria-hidden="true" />
+                      <span className="hw-btn-top hw-btn-top--vol-down" aria-hidden="true" />
+                      <span className="hw-btn-top hw-btn-top--power" aria-hidden="true" />
+                    </>
+                  )}
+
+                  {showVerticalCrease && (
+                    <>
+                      <span className="hw-hinge-cap hw-hinge-cap--top" aria-hidden="true" />
+                      <span className="hw-hinge-cap hw-hinge-cap--bottom" aria-hidden="true" />
+                    </>
+                  )}
+                  {showHorizontalCrease && (
+                    <>
+                      <span className="hw-hinge-cap hw-hinge-cap--left" aria-hidden="true" />
+                      <span className="hw-hinge-cap hw-hinge-cap--right" aria-hidden="true" />
+                    </>
+                  )}
+
+                  {device.cameraStyle === 'bezel-dot' && (
+                    <div className="hw-cutout hw-cutout--bezel-dot" aria-hidden="true" />
+                  )}
+
                   <div
-                    className={`hw-statusbar ${device.cameraStyle === 'bezel-dot' ? 'hw-statusbar--tablet' : ''}`}
-                    aria-hidden="true"
+                    className="hw-screen"
+                    style={{
+                      borderRadius: device.screenRadius,
+                      clipPath: `inset(0 round ${device.screenRadius}px)`
+                    }}
                   >
-                    <span className="hw-statusbar__time">10:00</span>
+                    <div
+                      className={`hw-statusbar ${device.cameraStyle === 'bezel-dot' ? 'hw-statusbar--tablet' : ''}`}
+                      aria-hidden="true"
+                    >
+                      <span className="hw-statusbar__time">10:00</span>
 
-                    {device.cameraStyle !== 'bezel-dot' && (
-                      <span className={`hw-cutout ${cameraClass}`}>
-                        <span className="hw-cutout__lens" />
+                      {device.cameraStyle !== 'bezel-dot' && (
+                        <span className={`hw-cutout ${cameraClass}`}>
+                          <span className="hw-cutout__lens" />
+                        </span>
+                      )}
+
+                      <span className="hw-statusbar__icons">
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                          <rect x="0" y="7" width="2.2" height="3" rx="0.7" />
+                          <rect x="3.4" y="5" width="2.2" height="5" rx="0.7" />
+                          <rect x="6.8" y="2.8" width="2.2" height="7.2" rx="0.7" />
+                          <rect x="10.2" y="0.5" width="2.2" height="9.5" rx="0.7" />
+                        </svg>
+                        <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                          <path d="M1.5 4.2C5.2 0.9 10.8 0.9 14.5 4.2" />
+                          <path d="M4.2 7C6.4 5 9.6 5 11.8 7" />
+                          <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                        </svg>
+                        <svg width="20" height="10" viewBox="0 0 22 11" fill="none">
+                          <rect x="0.75" y="1" width="18" height="9" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
+                          <rect x="2.6" y="2.8" width="13.5" height="5.4" rx="1.2" fill="currentColor" />
+                          <path d="M20.2 3.8V7.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                        </svg>
                       </span>
-                    )}
+                    </div>
 
-                    <span className="hw-statusbar__icons">
-                      <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
-                        <rect x="0" y="7" width="2.2" height="3" rx="0.7" />
-                        <rect x="3.4" y="5" width="2.2" height="5" rx="0.7" />
-                        <rect x="6.8" y="2.8" width="2.2" height="7.2" rx="0.7" />
-                        <rect x="10.2" y="0.5" width="2.2" height="9.5" rx="0.7" />
-                      </svg>
-                      <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                        <path d="M1.5 4.2C5.2 0.9 10.8 0.9 14.5 4.2" />
-                        <path d="M4.2 7C6.4 5 9.6 5 11.8 7" />
-                        <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none" />
-                      </svg>
-                      <svg width="20" height="10" viewBox="0 0 22 11" fill="none">
-                        <rect x="0.75" y="1" width="18" height="9" rx="2.5" stroke="currentColor" strokeWidth="1.4" />
-                        <rect x="2.6" y="2.8" width="13.5" height="5.4" rx="1.2" fill="currentColor" />
-                        <path d="M20.2 3.8V7.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </div>
+                    <div className="device-iframe-host">
+                      {showVerticalCrease && <div className="fold-crease-v" aria-hidden="true" />}
+                      {showHorizontalCrease && <div className="fold-crease-h" aria-hidden="true" />}
 
-                  <div className="device-iframe-host">
-                    {showVerticalCrease && <div className="fold-crease-v" aria-hidden="true" />}
-                    {showHorizontalCrease && <div className="fold-crease-h" aria-hidden="true" />}
+                      <iframe
+                        key={iframeKey}
+                        src="/app?embedded=1"
+                        title={`Lutong Pinoy Demo — ${device.name}`}
+                        className="device-iframe"
+                      />
+                    </div>
 
-                    <iframe
-                      key={iframeKey}
-                      src="/app?embedded=1"
-                      title={`Lutong Pinoy Demo — ${device.name}`}
-                      className="device-iframe"
-                    />
-                  </div>
-
-                  <div className="hw-gesture-bar" aria-hidden="true">
-                    <span className="hw-gesture-bar__pill" />
+                    <div className="hw-gesture-bar" aria-hidden="true">
+                      <span className="hw-gesture-bar__pill" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -368,15 +371,9 @@ export const EmulatorShell: React.FC = () => {
             <span aria-hidden="true">·</span>
             <span>{landscape ? 'Landscape' : 'Portrait'}</span>
             <span aria-hidden="true">·</span>
-            <span>
-              {screenWidth >= 640
-                ? 'Two-Pane + Nav Rail'
-                : screenWidth >= 600
-                  ? 'Nav Rail'
-                  : 'Compact Mobile'}
-            </span>
+            <span>Scale {Math.round(scale * 100)}%</span>
           </div>
-        </div>
+        </main>
       </div>
     </div>
   );
