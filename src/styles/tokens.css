@@ -1,0 +1,81 @@
+:root {
+  /* Warm Filipino kitchen Material 3 palette from Color.kt / Theme.kt */
+  --lp-primary: #C84B16;
+  --lp-on-primary: #FFFFFF;
+  --lp-primary-container: #FFDBD0;
+  --lp-on-primary-container: #3E1200;
+
+  --lp-secondary: #476649;
+  --lp-on-secondary: #FFFFFF;
+  --lp-secondary-container: #C9ECC7;
+  --lp-on-secondary-container: #04210B;
+
+  --lp-tertiary: #8B6200;
+  --lp-on-tertiary: #FFFFFF;
+  --lp-tertiary-container: #FFDF9B;
+  --lp-on-tertiary-container: #2C1D00;
+
+  --lp-surface: #FFFBF6;
+  --lp-surface-low: #FAF3EB;
+  --lp-surface-container: #F4EBE1;
+  --lp-surface-high: #EDE2D6;
+  --lp-on-surface: #231A15;
+  --lp-on-surface-variant: #5C4B42;
+  --lp-outline: #8A766C;
+  --lp-outline-variant: #DFCFC4;
+
+  /* Culinary semantic accents */
+  --lp-calorie: #D97706;
+  --lp-protein: #C84B16;
+  --lp-carbs: #B4860B;
+  --lp-fat: #476649;
+  --lp-ube: #6D3B8E;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radius & shadows */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 2px 8px rgba(35, 26, 21, 0.06);
+  --shadow-md: 0 6px 20px rgba(35, 26, 21, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  background: var(--lp-surface);
+  color: var(--lp-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
