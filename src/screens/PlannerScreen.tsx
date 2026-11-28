@@ -540,7 +540,7 @@ export const PlannerScreen: React.FC<PlannerScreenProps> = ({
                   ? `Add to ${formatShortDate(selectedDateIso)}`
                   : 'Add to Flexible Pool'}
               </h3>
-              <button type="button" className="icon-btn" onClick={() => setAddModalMode(null)}>
+              <button type="button" className="icon-btn" aria-label="Close" onClick={() => setAddModalMode(null)}>
                 <X size={18} />
               </button>
             </div>
@@ -614,13 +614,13 @@ export const PlannerScreen: React.FC<PlannerScreenProps> = ({
 
       {/* Templates Sheet */}
       {showTemplates && (
-        <div className="modal-backdrop" onClick={() => setShowTemplates(false)}>
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Filipino Weekly Templates" onClick={() => setShowTemplates(false)}>
           <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
               <h3 className="serif-title" style={{ fontSize: 20 }}>
                 Filipino Weekly Templates
               </h3>
-              <button type="button" className="icon-btn" onClick={() => setShowTemplates(false)}>
+              <button type="button" className="icon-btn" aria-label="Close templates" onClick={() => setShowTemplates(false)}>
                 <X size={18} />
               </button>
             </div>

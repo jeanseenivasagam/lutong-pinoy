@@ -188,24 +188,35 @@ export const EmulatorShell: React.FC = () => {
               borderRadius: device.bezelRadius
             }}
           >
-            <div className={`device-camera-cutout ${cameraClass}`} aria-hidden="true" />
+            {device.cameraStyle === 'bezel-dot' && (
+              <div className="device-camera-cutout device-camera-cutout--bezel-dot" aria-hidden="true" />
+            )}
             <div
               className="device-screen-wrap"
               style={{
                 borderRadius: device.screenRadius
               }}
             >
-              {device.hasCenterCrease && !landscape && <div className="fold-crease-v" aria-hidden="true" />}
-              {device.hasCenterCrease && landscape && <div className="fold-crease-h" aria-hidden="true" />}
-              {device.hasHorizontalCrease && !landscape && <div className="fold-crease-h" aria-hidden="true" />}
-              {device.hasHorizontalCrease && landscape && <div className="fold-crease-v" aria-hidden="true" />}
+              {device.cameraStyle !== 'bezel-dot' && (
+                <div className="device-status-strip" aria-hidden="true">
+                  <span className="device-status-strip__time">10:00</span>
+                  <span className={`device-status-cutout ${cameraClass}`} />
+                  <span className="device-status-strip__icons">5G · 100%</span>
+                </div>
+              )}
+              <div className="device-iframe-host">
+                {device.hasCenterCrease && !landscape && <div className="fold-crease-v" aria-hidden="true" />}
+                {device.hasCenterCrease && landscape && <div className="fold-crease-h" aria-hidden="true" />}
+                {device.hasHorizontalCrease && !landscape && <div className="fold-crease-h" aria-hidden="true" />}
+                {device.hasHorizontalCrease && landscape && <div className="fold-crease-v" aria-hidden="true" />}
 
-              <iframe
-                key={iframeKey}
-                src="/app"
-                title={`Lutong Pinoy Demo — ${device.name}`}
-                className="device-iframe"
-              />
+                <iframe
+                  key={iframeKey}
+                  src="/app"
+                  title={`Lutong Pinoy Demo — ${device.name}`}
+                  className="device-iframe"
+                />
+              </div>
             </div>
           </div>
         </div>
