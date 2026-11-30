@@ -4,6 +4,7 @@ node_modules/
 # Build outputs
 dist/
 dist-ssr/
+dev-dist/
 *.tsbuildinfo
 
 # Environment files
@@ -11,14 +12,23 @@ dist-ssr/
 .env.*
 !.env.example
 
+# Logs
+*.log
+npm-debug.log*
+
 # Editor & OS files
 .vscode/*
 !.vscode/extensions.json
 .idea/
+*.swp
+*.suo
 .DS_Store
 Thumbs.db
+desktop.ini
 *.local
-*.log
 
-# Netlify local state
+# Tooling state
 .netlify/
+.claude/
+.cache/
+coverage/
