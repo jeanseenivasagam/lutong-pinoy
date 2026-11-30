@@ -1,81 +1,96 @@
-# Lutong Pinoy — Interactive Web Demo & Multi-Device Showcase
+# Lutong Pinoy — Web Demo
 
-**Lutong Pinoy** is an offline-first Filipino recipe, flexible meal-planning, and kitchen-prep Android application *(currently in 14-day closed testing on Google Play — public release coming soon)*.
+**Live demo:** https://lutong-pinoy-demo.netlify.app
+**App-only view:** https://lutong-pinoy-demo.netlify.app/app
 
-This repository hosts the standalone **interactive web demo (PWA)** and **multi-device showcase**, faithfully recreating the native Kotlin / Jetpack Compose app so visitors, recruiters, and testers can explore the full experience instantly on phones, tablets, and foldables.
+Lutong Pinoy (`ph.lutongpinoy.app`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
-- **Live Demo (Netlify):** https://lutong-pinoy-demo.netlify.app
-- **Standalone App-Only Route:** https://lutong-pinoy-demo.netlify.app/app
+The Android app is in closed testing on Google Play. The demo runs entirely in the browser, with no backend. The recipe catalog and photos are bundled, and anything you change is saved to `localStorage`.
 
-![Lutong Pinoy Interactive Showcase](docs/screenshot-preview.png)
+## Screenshots
 
----
+![Lutong Pinoy multi-device demo](docs/screenshots/01-multi-device-showcase.png)
+*The showcase page. The app runs live inside a device frame, with controls for device type, size preset, rotation, fold state, and resetting the demo data.*
 
-## Key Features
+![Browsing and filtering recipes](docs/screenshots/02-browse-search-filter.png)
+*Discover: search by dish or ingredient, then filter by course, budget (Tipid), cooking time, protein, batch prep, or favorites.*
 
-### Filipino Recipe & Kitchen Experience
-- **110 Authentic Bundled Filipino Recipes**: Covers Breakfast, Lunch & Dinner (Pork, Chicken, Beef, Seafood, and Vegetables), Merienda, and Desserts — paired with 110 optimized WebP dish photos and zero backend dependencies.
-- **Fast Search & Smart Filters**: Filter instantly by dish name or ingredient, course, `Tipid` budget tier, `Under 30m`, `High Protein`, `Batch Prep`, and `Favorites`.
-- **Interactive Recipe Details & Serving Scaler**: 6-metric nutrition breakdown, kitchen utensils, serving scaler with natural kitchen fractions, checkable ingredients, and inline step timers.
-- **Hands-Free Step-by-Step Cooking Mode**: Beginner-friendly Filipino technique analyzer (*Babad*, *Gisa*, *Pakulo*, *Prito*, etc.), flame heat indicator, sensory *"What to look for"* cues, and responsive two-pane step ingredients on wide screens.
-- **Flexible Weekly Meal Planner**: Combine a guilt-free *Flexible Weekly Pool* with optional calendar day/slot scheduling (*Almusal*, *Tanghalian*, *Merienda*, *Hapunan*), weekly cook goal progress, leftovers tracking, and reusable Filipino weekly templates.
-- **Automated Palengke & Grocery List**: Consolidates and scales ingredients across planned meals into 6 Filipino wet-market sections (*Karne & Isda*, *Gulay & Prutas*, *Bigas & Noodles*, *Pampalasa & Sawsawan*, *Pantry & De-Lata*, *Kakanin & Sweets*) plus reusable staple templates.
-- **Kusina Notes & Live Timers**: Pin family taste tweaks, check off prep lists, and run concurrent in-tab kitchen timers with presets (*Malasadong Itlog*, *Pakulo*, *Sinaing*, *Adobo Simmer*, *Nilaga*).
-- **Local Persistence & Demo Reset**: All user changes persist in browser `localStorage` with a one-click **Reset** button.
+![Recipe detail with ingredients and cooking steps](docs/screenshots/03-recipe-detail.png)
+*Recipe detail: nutrition per serving, utensils, a serving scaler, a tap-to-check ingredient list, and steps with built-in timers.*
 
-### Interactive Multi-Device Web Emulator (`/`) & Offline PWA (`/app`)
-- **Responsive Device Presets (`devices.json`)**:
-  - **Phones**: Compact (`360×780`), Standard (`390×844`), Large (`430×932`)
-  - **Tablets**: 8" Tablet (`800×1280`), 11" Tablet (`834×1194`)
-  - **Foldables**: Cover (`280×653`), Unfolded (`673×841`), Flip (`412×914`)
-- **Hardware Controls**: Realistic anodized titanium frames with auto-fit scaling, **Portrait / Landscape** rotation, **Fold / Unfold** toggle, **Reset**, and **Full App (`/app`)** view.
-- **Installable Offline PWA**: Pre-caches the app shell, recipe catalog, and viewed dish images via Workbox service worker (`vite-plugin-pwa`).
+![Step-by-step cooking mode](docs/screenshots/04-cooking-mode.png)
+*Cooking Mode: one step at a time, with the ingredients that step needs, the technique and heat level, what to look for, and a step timer.*
 
----
+<p align="center">
+  <img src="docs/screenshots/05-mobile-viewport.png" alt="Lutong Pinoy on a mobile viewport" width="320">
+</p>
+<p align="center"><em>The standalone <code>/app</code> route at phone width (390 × 844), with bottom navigation.</em></p>
 
-## Tech Stack
+## What the demo covers
 
-- **UI & Language**: React 19, TypeScript 5.8
-- **Build & PWA**: Vite 6, `vite-plugin-pwa` (Workbox offline caching + Web App Manifest)
-- **Icons & Styling**: `lucide-react`, custom Material 3 design tokens (Atsuete terracotta, Pandan green, Turmeric gold, Warm Cream surfaces)
-- **Hosting**: Static SPA deployment via Netlify (`netlify.toml`)
+- **110 Filipino recipes** across Breakfast, Lunch & Dinner, Merienda, and Desserts. Each recipe is tagged by region (Luzon, Visayas, Mindanao, or nationwide) and budget tier (Tipid, Everyday, Handaan), and comes with its own dish photo.
+- **Search and filters** by dish name or ingredient, course, budget, under-30-minute recipes, high protein, batch-prep friendly, and favorites.
+- **Recipe detail** with nutrition, utensils, a serving scaler that keeps kitchen-friendly fractions, a checkable ingredient list, and inline step timers.
+- **Cooking Mode**, a step-by-step view that labels each step's Filipino technique (babad, gisa, pakulo, prito, and so on), shows the heat level and visual cues, and lists only the ingredients that step needs.
+- **Meal planner and Palengke list.** Plan a week of meals, then generate a grocery list grouped by wet-market section.
+- **Kusina Notes and kitchen timers.** Save per-dish notes and run several timers at once.
+- **Multi-device preview** with eight presets from `devices.json` (three phones, two tablets, three foldable states), plus portrait/landscape rotation and fold/unfold toggles.
+- **Installable PWA.** The app shell and recipe catalog are cached for offline use, and dish photos are cached as you view them.
 
----
+## Stack
 
-## Local Development
+- React 19 + TypeScript
+- Vite 6, with `vite-plugin-pwa` (Workbox) for the service worker and manifest
+- `lucide-react` icons, plain CSS with design tokens (`src/styles/tokens.css`)
+- Hosted on Netlify as a static single-page app
 
-```bash
-# Install dependencies
-npm install
+## Project structure
 
-# Start the local development server
-npm run dev
-
-# Type-check and build production bundle + PWA service worker
-npm run build
-
-# Preview the production build locally
-npm run preview
+```
+├── devices.json            # Device frame presets for the showcase
+├── site.config.json        # App name, Play Store link, badge visibility
+├── netlify.toml            # Build command, SPA redirect, cache headers
+├── index.html
+├── public/
+│   ├── assets/             # App icons, mascot, timer chime
+│   ├── data/recipes.json   # 110-recipe catalog
+│   └── images/dishes/      # Dish photos (WebP)
+├── src/
+│   ├── App.tsx             # Routes: "/" showcase, "/app" standalone app
+│   ├── components/         # Emulator shell, app shell, shared UI
+│   ├── screens/            # Home, Discover, Recipe Detail, Cooking Mode,
+│   │                       # Planner, Palengke, Notes, Timers
+│   ├── state/              # Demo store (localStorage persistence)
+│   ├── styles/
+│   └── utils/
+└── docs/screenshots/       # Images used in this README
 ```
 
----
+## Run locally
 
-## Configuration Quick Reference
+Requires Node.js 18 or newer.
 
-- **Google Play Store Link & Visibility (`site.config.json`)**:
-  - Line 4 (`showPlayBadge`): `false` displays the **"Coming Soon on Google Play"** closed-testing badge; set to `true` once live to automatically display `public/google-play-badge.png`.
-  - Line 5 (`playStoreUrl`): Prefilled with `https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap`.
-- **Add Device Presets (`devices.json`)**: Append a preset object (`id`, `name`, `category`, `width`, `height`, `bezelRadius`, `screenRadius`, `cameraStyle`) to the `devices` array.
-- **OnlineJobs.ph Link**: Update `ONLINEJOBS_URL` on line 5 of `src/components/DeveloperProfileCard.tsx`.
+```bash
+git clone https://github.com/jeanseenivasagam/lutong-pinoy.git
+cd lutong-pinoy
+npm install
+npm run dev        # http://localhost:5173
+```
 
----
+To build and preview the production bundle:
 
-## Developer & Links
+```bash
+npm run build      # type-check + build into dist/
+npm run preview    # http://localhost:4173
+```
 
-Built by **Jean Rae Seenivasagam** — Full-Stack & Mobile App Developer
+Visit `/` for the multi-device showcase and `/app` for the app on its own.
 
-- **GitHub:** [github.com/jeanseenivasagam](https://github.com/jeanseenivasagam)
-- **LinkedIn:** [linkedin.com/in/jeanseenivasagam](https://www.linkedin.com/in/jeanseenivasagam/)
-- **Facebook:** [facebook.com/jeanrae.seenivasagam](https://www.facebook.com/jeanrae.seenivasagam)
-- **Email:** [jeanseenivasagam@gmail.com](mailto:jeanseenivasagam@gmail.com)
-- **Live Demo:** [lutong-pinoy-demo.netlify.app](https://lutong-pinoy-demo.netlify.app)
+## Configuration
+
+- `site.config.json`: set `showPlayBadge` to `true` once the app is live on Google Play. The "Coming soon" badge then switches to the store badge, linked to `playStoreUrl`.
+- `devices.json`: add a device preset (`id`, `name`, `category`, `width`, `height`, `bezelRadius`, `screenRadius`, `cameraStyle`) to make it available in the showcase.
+
+## Author
+
+Jean Rae Seenivasagam · [GitHub](https://github.com/jeanseenivasagam) · [LinkedIn](https://www.linkedin.com/in/jeanseenivasagam/)
