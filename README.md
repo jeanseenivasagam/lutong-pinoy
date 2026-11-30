@@ -1,7 +1,6 @@
 # Lutong Pinoy — Web Demo
 
 **Live demo:** https://lutong-pinoy-demo.netlify.app
-**App-only view:** https://lutong-pinoy-demo.netlify.app/app
 
 Lutong Pinoy (`ph.lutongpinoy.app`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
