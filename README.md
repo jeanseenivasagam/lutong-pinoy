@@ -8,22 +8,22 @@ The Android app is in closed testing on Google Play. The demo runs entirely in t
 
 ## Screenshots
 
-![Lutong Pinoy multi-device demo](docs/screenshots/01-multi-device-showcase.png)
-*The showcase page. The app runs live inside a device frame, with controls for device type, size preset, rotation, fold state, and resetting the demo data.*
-
-![Browsing and filtering recipes](docs/screenshots/02-browse-search-filter.png)
-*Discover: search by dish or ingredient, then filter by course, budget (Tipid), cooking time, protein, batch prep, or favorites.*
-
-![Recipe detail with ingredients and cooking steps](docs/screenshots/03-recipe-detail.png)
-*Recipe detail: nutrition per serving, utensils, a serving scaler, a tap-to-check ingredient list, and steps with built-in timers.*
-
-![Step-by-step cooking mode](docs/screenshots/04-cooking-mode.png)
-*Cooking Mode: one step at a time, with the ingredients that step needs, the technique and heat level, what to look for, and a step timer.*
+From the Lutong Pinoy Android app (v2.1). The web demo is a browser version of its main screens.
 
 <p align="center">
-  <img src="docs/screenshots/05-mobile-viewport.png" alt="Lutong Pinoy on a mobile viewport" width="320">
+  <img src="docs/screenshots/01-recipe-library-desktop.png" alt="110 authentic Filipino recipes, shown on a laptop" width="100%">
 </p>
-<p align="center"><em>The standalone <code>/app</code> route at phone width (390 × 844), with bottom navigation.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/02-cooking-timers-phone.png" alt="Built-in step cooking timers on a phone" width="32%">
+  <img src="docs/screenshots/03-meal-planner-phone.png" alt="Weekly meal planner and serving scaler on a phone" width="32%">
+  <img src="docs/screenshots/04-palengke-list-phone.png" alt="Palengke-ready grocery list on a phone" width="32%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/05-recipe-detail-tablet.png" alt="Step-by-step recipe detail with nutrition on a tablet" width="49%">
+  <img src="docs/screenshots/06-light-dark-theme-tablet.png" alt="Light and dark theme on a tablet" width="49%">
+</p>
 
 ## What the demo covers
 
