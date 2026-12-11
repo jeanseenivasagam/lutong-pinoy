@@ -17,16 +17,6 @@
       rel="stylesheet"
     />
     <title>Lutong Pinoy — Interactive Web Demo</title>
-    <script>
-      // Inside the showcase device frame (/app?embedded=1) the parent page already shows
-      // Netlify's badge. Netlify's badge script skips mounting when an element with this id
-      // exists, so this keeps a second copy from rendering on top of the phone screen.
-      if (new URLSearchParams(location.search).get('embedded') === '1') {
-        var nlPlaceholder = document.createElement('template');
-        nlPlaceholder.id = 'nl-hud-frame';
-        document.head.appendChild(nlPlaceholder);
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

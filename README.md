@@ -1,6 +1,6 @@
 # Lutong Pinoy — Web Demo
 
-**Live demo:** https://lutong-pinoy-demo.netlify.app
+**Live demo:** https://lutong-pinoy-demo.vercel.app
 
 Lutong Pinoy (`ph.lutongpinoy.app`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
@@ -41,14 +41,14 @@ The Android app is in closed testing on Google Play. The demo runs entirely in t
 - React 19 + TypeScript
 - Vite 6, with `vite-plugin-pwa` (Workbox) for the service worker and manifest
 - `lucide-react` icons, plain CSS with design tokens (`src/styles/tokens.css`)
-- Hosted on Netlify as a static single-page app
+- Hosted on Vercel as a static single-page app
 
 ## Project structure
 
 ```
 ├── devices.json            # Device frame presets for the showcase
 ├── site.config.json        # App name, Play Store link, badge visibility
-├── netlify.toml            # Build command, SPA redirect, cache headers
+├── vercel.json             # Build settings, SPA rewrite, cache headers
 ├── index.html
 ├── public/
 │   ├── assets/             # App icons, mascot, timer chime

@@ -28,7 +28,7 @@ desktop.ini
 *.local
 
 # Tooling state
-.netlify/
+.vercel/
 .claude/
 .cache/
 coverage/
