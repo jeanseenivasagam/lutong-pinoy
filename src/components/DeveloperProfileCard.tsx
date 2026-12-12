@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import { Briefcase, Check, Copy, Mail, Phone } from 'lucide-react';
 
-// Update this constant with your exact OnlineJobs.ph profile URL when ready
-export const ONLINEJOBS_URL: string = '#';
-
 const DEVELOPER = {
   name: 'Jean Rae Seenivasagam',
   role: 'Full-Stack & Mobile App Developer',
@@ -13,7 +10,8 @@ const DEVELOPER = {
   phoneHref: 'tel:+639179157846',
   linkedin: 'https://www.linkedin.com/in/jeanseenivasagam/',
   github: 'https://github.com/jeanseenivasagam',
-  facebook: 'https://www.facebook.com/jeanrae.seenivasagam'
+  facebook: 'https://www.facebook.com/jeanrae.seenivasagam',
+  onlineJobs: 'https://v2.onlinejobs.ph/jobseekers/info/1257916'
 };
 
 export const DeveloperProfileCard: React.FC = () => {
@@ -28,8 +26,6 @@ export const DeveloperProfileCard: React.FC = () => {
       // Clipboard API unavailable
     }
   };
-
-  const onlineJobsReady = ONLINEJOBS_URL !== '#' && ONLINEJOBS_URL.trim().length > 0;
 
   return (
     <section className="dev-card" aria-label="Developer attribution and contact information">
@@ -120,18 +116,10 @@ export const DeveloperProfileCard: React.FC = () => {
         </a>
 
         <a
-          href={ONLINEJOBS_URL}
+          href={DEVELOPER.onlineJobs}
           target="_blank"
           rel="noopener noreferrer"
           className="dev-social-btn"
-          title={
-            onlineJobsReady
-              ? 'View OnlineJobs.ph profile'
-              : 'OnlineJobs.ph profile link coming soon'
-          }
-          onClick={(e) => {
-            if (!onlineJobsReady) e.preventDefault();
-          }}
         >
           <Briefcase size={14} aria-hidden="true" />
           <span>OnlineJobs.ph</span>

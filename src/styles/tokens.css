@@ -31,6 +31,35 @@
   --lp-fat: #476649;
   --lp-ube: #6D3B8E;
 
+  /* Overlays */
+  --lp-divider: rgba(223, 207, 196, 0.55);
+  --lp-photo-chip: rgba(255, 251, 246, 0.92);
+  --lp-scrim: rgba(35, 26, 21, 0.48);
+  --lp-toast: #231A15;
+  --lp-on-toast: #FFFBF6;
+
+  /* Showcase page ("/") around the device frame */
+  --sc-page: #FFFFFF;
+  --sc-card: #FFFFFF;
+  --sc-control: #FFFFFF;
+  --sc-raised: #FFFFFF;
+  --sc-inset: #FAF8F5;
+  --sc-track: #EFE7DE;
+  --sc-hover: #FAF3EB;
+  --sc-border: #EAE2D9;
+  --sc-control-border: #DFD5CA;
+  --sc-text: #1F1916;
+  --sc-text-muted: #5C4B42;
+  --sc-text-subtle: #6B594F;
+  --sc-strong: #231A15;
+  --sc-strong-hover: #3A2C24;
+  --sc-on-strong: #FFFBF6;
+  --sc-popover: #1F1916;
+  --sc-device-rim: rgba(255, 255, 255, 0.55);
+  --sc-gesture-pill: rgba(35, 26, 21, 0.28);
+  --sc-crease-edge: rgba(35, 26, 21, 0.06);
+  --sc-crease-sheen: rgba(255, 255, 255, 0.24);
+
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -42,6 +71,74 @@
   --radius-pill: 9999px;
   --shadow-sm: 0 2px 8px rgba(35, 26, 21, 0.06);
   --shadow-md: 0 6px 20px rgba(35, 26, 21, 0.12);
+
+  color-scheme: light;
+}
+
+/* Dark palette: the app's own dark scheme from Color.kt / Theme.kt */
+:root[data-theme='dark'] {
+  --lp-primary: #FFB59D;
+  --lp-on-primary: #621E00;
+  --lp-primary-container: #8B2E03;
+  --lp-on-primary-container: #FFDBD0;
+
+  --lp-secondary: #ADD0AC;
+  --lp-on-secondary: #19371D;
+  --lp-secondary-container: #304E32;
+  --lp-on-secondary-container: #C9ECC7;
+
+  --lp-tertiary: #F6C049;
+  --lp-on-tertiary: #493200;
+  --lp-tertiary-container: #694900;
+  --lp-on-tertiary-container: #FFDF9B;
+
+  --lp-surface: #1A1310;
+  --lp-surface-low: #231A16;
+  --lp-surface-container: #2C221D;
+  --lp-surface-high: #372C26;
+  --lp-on-surface: #F3E7DF;
+  --lp-on-surface-variant: #D6C3B8;
+  --lp-outline: #9F8D83;
+  --lp-outline-variant: #51433C;
+
+  /* Accents lifted for contrast on espresso surfaces */
+  --lp-calorie: #F2A33C;
+  --lp-protein: #FFB59D;
+  --lp-carbs: #E3B341;
+  --lp-fat: #ADD0AC;
+  --lp-ube: #D0A6EC;
+
+  --lp-divider: rgba(81, 67, 60, 0.7);
+  --lp-photo-chip: rgba(26, 19, 16, 0.88);
+  --lp-scrim: rgba(0, 0, 0, 0.6);
+  --lp-toast: #4A3C35;
+  --lp-on-toast: #F3E7DF;
+
+  --sc-page: #120D0B;
+  --sc-card: #1E1613;
+  --sc-control: #2C221D;
+  --sc-raised: #51433C;
+  --sc-inset: #1E1613;
+  --sc-track: #2C221D;
+  --sc-hover: #372C26;
+  --sc-border: #3A2E28;
+  --sc-control-border: #51433C;
+  --sc-text: #F3E7DF;
+  --sc-text-muted: #D6C3B8;
+  --sc-text-subtle: #BFAAA0;
+  --sc-strong: #FFB59D;
+  --sc-strong-hover: #FFC7B4;
+  --sc-on-strong: #3E1200;
+  --sc-popover: #372C26;
+  --sc-device-rim: rgba(255, 255, 255, 0.16);
+  --sc-gesture-pill: rgba(243, 231, 223, 0.4);
+  --sc-crease-edge: rgba(0, 0, 0, 0.2);
+  --sc-crease-sheen: rgba(255, 255, 255, 0.06);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
 }
 
 *,

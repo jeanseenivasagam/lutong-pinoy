@@ -1,6 +1,7 @@
 import React from 'react';
 import siteConfig from '../../site.config.json';
 import { ComingSoonPlayBadge } from './ComingSoonPlayBadge';
+import { ThemeToggle } from './ThemeToggle';
 
 interface GooglePlayBannerProps {
   compact?: boolean;
@@ -24,6 +25,7 @@ export const GooglePlayBanner: React.FC<GooglePlayBannerProps> = ({ compact = fa
         </span>
       </div>
 
+      <ThemeToggle />
       <ComingSoonPlayBadge size="sm" popoverAlign="right" />
     </aside>
   );

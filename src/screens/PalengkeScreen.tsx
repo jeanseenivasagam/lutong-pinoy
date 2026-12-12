@@ -275,7 +275,7 @@ export const PalengkeScreen: React.FC = () => {
                                 alignItems: 'center',
                                 gap: 8,
                                 padding: '9px 0',
-                                borderBottom: '1px solid rgba(223,207,196,0.45)'
+                                borderBottom: '1px solid var(--lp-divider)'
                               }}
                             >
                               <button

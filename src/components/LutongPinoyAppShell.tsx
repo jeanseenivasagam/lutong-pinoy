@@ -101,7 +101,7 @@ export const LutongPinoyAppShell: React.FC = () => {
           <button
             type="button"
             className="btn btn--sm"
-            style={{ background: '#FFFFFF', color: 'var(--lp-primary)', flexShrink: 0 }}
+            style={{ background: 'var(--lp-on-primary)', color: 'var(--lp-primary)', flexShrink: 0 }}
             onClick={(e) => {
               e.stopPropagation();
               stopTimerChime();

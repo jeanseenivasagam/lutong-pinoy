@@ -2,7 +2,7 @@
 
 **Live demo:** [Lutong Pinoy - Demo App](https://lutong-pinoy-demo.vercel.app)
 
-Lutong Pinoy (`ph.lutongpinoy.app`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
+Lutong Pinoy (`ph.lutongpinoy.ap`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
 The Android app is in closed testing on Google Play. The demo runs entirely in the browser, with no backend. The recipe catalog and photos are bundled, and anything you change is saved to `localStorage`.
 
@@ -34,6 +34,7 @@ From the Lutong Pinoy Android app (v2.1). The web demo is a browser version of i
 - **Meal planner and Palengke list.** Plan a week of meals, then generate a grocery list grouped by wet-market section.
 - **Kusina Notes and kitchen timers.** Save per-dish notes and run several timers at once.
 - **Multi-device preview** with eight presets from `devices.json` (three phones, two tablets, three foldable states), plus portrait/landscape rotation and fold/unfold toggles.
+- **Light and dark mode.** One switch changes the page and the app preview together. It follows your system setting at first, then remembers your choice.
 - **Installable PWA.** The app shell and recipe catalog are cached for offline use, and dish photos are cached as you view them.
 
 ## Stack
@@ -59,7 +60,7 @@ From the Lutong Pinoy Android app (v2.1). The web demo is a browser version of i
 │   ├── components/         # Emulator shell, app shell, shared UI
 │   ├── screens/            # Home, Discover, Recipe Detail, Cooking Mode,
 │   │                       # Planner, Palengke, Notes, Timers
-│   ├── state/              # Demo store (localStorage persistence)
+│   ├── state/              # Demo store and theme (localStorage persistence)
 │   ├── styles/
 │   └── utils/
 └── docs/screenshots/       # Images used in this README
@@ -92,4 +93,4 @@ Visit `/` for the multi-device showcase and `/app` for the app on its own.
 
 ## Author
 
-Jean Rae Seenivasagam · [GitHub](https://github.com/jeanseenivasagam) · [LinkedIn](https://www.linkedin.com/in/jeanseenivasagam/)
+Jean Rae Seenivasagam · [GitHub](https://github.com/jeanseenivasagam) · [LinkedIn](https://www.linkedin.com/in/jeanseenivasagam/) · [OnlineJobs.ph](https://v2.onlinejobs.ph/jobseekers/info/1257916)

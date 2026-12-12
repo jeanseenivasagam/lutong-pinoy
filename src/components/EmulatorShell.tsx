@@ -13,6 +13,7 @@ import { DevicePreset } from '../types/models';
 import { DEMO_STORAGE_KEY } from '../state/DemoStoreContext';
 import { ComingSoonPlayBadge } from './ComingSoonPlayBadge';
 import { DeveloperProfileCard } from './DeveloperProfileCard';
+import { ThemeToggle } from './ThemeToggle';
 
 const ALL_DEVICES = devicesConfig.devices as DevicePreset[];
 const BEZEL_PADDING = 12;
@@ -129,10 +130,11 @@ export const EmulatorShell: React.FC = () => {
                 alt="Lutong Pinoy mascot"
                 className="showcase-brand-icon"
               />
-              <div>
+              <div className="showcase-brand-text">
                 <span className="showcase-demo-pill">Interactive Web Demo</span>
                 <h1 className="showcase-title">Lutong Pinoy</h1>
               </div>
+              <ThemeToggle />
             </div>
 
             <p className="showcase-pitch">
