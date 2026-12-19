@@ -14,7 +14,7 @@ export default defineConfig({
         'data/recipes.json'
       ],
       manifest: {
-        name: 'Lutong Pinoy — Demo',
+        name: 'Lutong Pinoy: Demo',
         short_name: 'Lutong Pinoy',
         description:
           'Interactive web demo of Lutong Pinoy: 110 offline Filipino recipes, flexible meal planner, Palengke grocery list, and step-by-step cooking mode.',
