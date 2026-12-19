@@ -597,9 +597,9 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #FFFFFF;
   flex-shrink: 0;
-  border: 2px solid var(--lp-surface-container);
 }
 
 .brand-name {
@@ -1605,9 +1605,9 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  object-fit: cover;
-  border: 1px solid var(--sc-border);
-  box-shadow: 0 3px 10px rgba(31, 25, 22, 0.08);
+  object-fit: contain;
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(31, 25, 22, 0.12);
   flex-shrink: 0;
 }
 
@@ -2167,14 +2167,8 @@
 }
 
 /* ============================================================
-   COMING SOON ON GOOGLE PLAY BADGE & POPOVER
+   GOOGLE PLAY BADGE
    ============================================================ */
-.gp-coming-soon-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
 .gp-badge-link {
   display: inline-flex;
   align-items: center;
@@ -2193,7 +2187,7 @@
   display: block;
 }
 
-.gp-coming-soon-btn {
+.gp-text-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2207,114 +2201,85 @@
   white-space: nowrap;
 }
 
-.gp-coming-soon-btn:hover {
+.gp-text-badge:hover {
   background: #211C19;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(15, 13, 12, 0.18);
 }
 
-.gp-coming-soon-btn--sm {
+.gp-text-badge--sm {
   padding: 4px 10px;
   gap: 6px;
   border-radius: 8px;
 }
 
-.gp-coming-soon-btn--sm .gp-play-triangle {
+.gp-text-badge--sm .gp-play-triangle {
   width: 15px;
   height: 16px;
   flex-shrink: 0;
 }
 
-.gp-coming-soon-btn--sm .gp-coming-soon-eyebrow {
+.gp-text-badge--sm .gp-text-badge__eyebrow {
   font-size: 7px;
   letter-spacing: 0.06em;
 }
 
-.gp-coming-soon-btn--sm .gp-coming-soon-title {
+.gp-text-badge--sm .gp-text-badge__title {
   font-size: 12px;
 }
 
-.gp-coming-soon-btn--md {
+.gp-text-badge--md {
   padding: 9px 16px;
   gap: 10px;
   border-radius: 11px;
 }
 
-.gp-coming-soon-btn--md .gp-play-triangle {
+.gp-text-badge--md .gp-play-triangle {
   width: 22px;
   height: 24px;
   flex-shrink: 0;
 }
 
-.gp-coming-soon-btn--md .gp-coming-soon-eyebrow {
+.gp-text-badge--md .gp-text-badge__eyebrow {
   font-size: 9px;
   letter-spacing: 0.07em;
 }
 
-.gp-coming-soon-btn--md .gp-coming-soon-title {
+.gp-text-badge--md .gp-text-badge__title {
   font-size: 16px;
 }
 
-.gp-coming-soon-text {
+.gp-text-badge__text {
   display: flex;
   flex-direction: column;
   line-height: 1.08;
 }
 
-.gp-coming-soon-eyebrow {
+.gp-text-badge__eyebrow {
   font-weight: 600;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.78);
 }
 
-.gp-coming-soon-title {
+.gp-text-badge__title {
   font-weight: 700;
   letter-spacing: -0.01em;
   color: #FFFFFF;
 }
 
-.gp-popover {
-  position: absolute;
-  top: calc(100% + 8px);
-  width: 248px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--sc-popover);
-  color: #FFFBF6;
-  font-size: 12px;
-  line-height: 1.45;
-  box-shadow: 0 12px 28px rgba(15, 13, 12, 0.24);
-  z-index: 60;
-  white-space: normal;
-  text-align: left;
-}
-
-.gp-popover--left {
-  left: 0;
-}
-
-.gp-popover--center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.gp-popover--right {
-  right: 0;
-}
-
 @media (max-width: 310px) {
-  .gp-coming-soon-btn--sm {
+  .gp-text-badge--sm {
     padding: 3px 7px;
     gap: 5px;
   }
-  .gp-coming-soon-btn--sm .gp-play-triangle {
+  .gp-text-badge--sm .gp-play-triangle {
     width: 12px;
     height: 13px;
   }
-  .gp-coming-soon-btn--sm .gp-coming-soon-eyebrow {
+  .gp-text-badge--sm .gp-text-badge__eyebrow {
     font-size: 6.5px;
   }
-  .gp-coming-soon-btn--sm .gp-coming-soon-title {
+  .gp-text-badge--sm .gp-text-badge__title {
     font-size: 10.5px;
   }
 }

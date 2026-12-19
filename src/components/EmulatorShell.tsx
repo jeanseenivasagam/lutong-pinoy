@@ -11,7 +11,7 @@ import {
 import devicesConfig from '../../devices.json';
 import { DevicePreset } from '../types/models';
 import { DEMO_STORAGE_KEY } from '../state/DemoStoreContext';
-import { ComingSoonPlayBadge } from './ComingSoonPlayBadge';
+import { GooglePlayBadge } from './GooglePlayBadge';
 import { DeveloperProfileCard } from './DeveloperProfileCard';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -126,8 +126,8 @@ export const EmulatorShell: React.FC = () => {
           <div className="showcase-intro">
             <div className="showcase-brand-row">
               <img
-                src="/assets/lola-mascot.png"
-                alt="Lutong Pinoy mascot"
+                src="/assets/icon-512.png"
+                alt="Lutong Pinoy app icon"
                 className="showcase-brand-icon"
               />
               <div className="showcase-brand-text">
@@ -144,11 +144,10 @@ export const EmulatorShell: React.FC = () => {
 
             {/* STRICTLY SINGLE Google Play Badge on the entire screen */}
             <div className="showcase-play-cta">
-              <ComingSoonPlayBadge size="md" popoverAlign="left" />
+              <GooglePlayBadge size="md" />
               <p className="showcase-disclaimer">
-                Note: This is an interactive web demo preview. For full features, offline access,
-                and the best experience, get the official Lutong Pinoy app on Google Play (Coming
-                Soon).
+                This is an interactive web demo. The official Lutong Pinoy app is now available on
+                Google Play: download it for full features, offline access, and the best experience.
               </p>
             </div>
           </div>

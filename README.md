@@ -1,10 +1,18 @@
+<p align="center">
+  <img src="public/assets/icon-192.png" alt="Lutong Pinoy app icon" width="96">
+</p>
+
 # Lutong Pinoy — Web Demo
+
+<a href="https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap"><img src="public/google-play-badge.png" alt="Get it on Google Play" height="60"></a>
+
+**Download now on Google Play:** [Lutong Pinoy](https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap)
 
 **Live demo:** [Lutong Pinoy - Demo App](https://lutong-pinoy-demo.vercel.app)
 
 Lutong Pinoy (`ph.lutongpinoy.ap`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
-The Android app is in closed testing on Google Play. The demo runs entirely in the browser, with no backend. The recipe catalog and photos are bundled, and anything you change is saved to `localStorage`.
+The Android app is out now: [download it on Google Play](https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap). The demo runs entirely in the browser, with no backend. The recipe catalog and photos are bundled, and anything you change is saved to `localStorage`.
 
 ## Screenshots
 
@@ -48,7 +56,7 @@ From the Lutong Pinoy Android app (v2.1). The web demo is a browser version of i
 
 ```
 ├── devices.json            # Device frame presets for the showcase
-├── site.config.json        # App name, Play Store link, badge visibility
+├── site.config.json        # App name, Play Store link, privacy and contact links
 ├── vercel.json             # Build settings, SPA rewrite, cache headers
 ├── index.html
 ├── public/
@@ -88,7 +96,7 @@ Visit `/` for the multi-device showcase and `/app` for the app on its own.
 
 ## Configuration
 
-- `site.config.json`: set `showPlayBadge` to `true` once the app is live on Google Play. The "Coming soon" badge then switches to the store badge, linked to `playStoreUrl`.
+- `site.config.json`: `playStoreUrl` is where every "Get it on Google Play" badge in the demo links.
 - `devices.json`: add a device preset (`id`, `name`, `category`, `width`, `height`, `bezelRadius`, `screenRadius`, `cameraStyle`) to make it available in the showcase.
 
 ## Author

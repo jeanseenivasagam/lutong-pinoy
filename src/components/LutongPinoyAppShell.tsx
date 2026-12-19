@@ -125,9 +125,9 @@ export const LutongPinoyAppShell: React.FC = () => {
           }}
         >
           <img
-            src="/assets/lola-mascot.png"
+            src="/assets/icon-512.png"
             alt="Lutong Pinoy"
-            style={{ width: 68, height: 68, borderRadius: '50%' }}
+            style={{ width: 68, height: 68, borderRadius: '50%', background: '#FFFFFF', objectFit: 'contain' }}
           />
           <div className="serif-title" style={{ color: 'var(--lp-primary)' }}>
             Lutong Pinoy
