@@ -8,7 +8,6 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
-        'assets/lola-mascot.png',
         'assets/icon-192.png',
         'assets/icon-512.png',
         'assets/kusina_timer_chime.ogg',

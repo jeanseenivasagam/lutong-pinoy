@@ -1,14 +1,17 @@
 <p align="center">
-  <img src="public/assets/icon-192.png" alt="Lutong Pinoy app icon" width="96">
+  <img src="docs/app-icon-rounded.png" alt="Lutong Pinoy app icon" width="96" height="96">
 </p>
 
-# Lutong Pinoy — Web Demo
+<h1 align="center">Lutong Pinoy: Web Demo</h1>
 
-<a href="https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap"><img src="public/google-play-badge.png" alt="Get it on Google Play" height="60"></a>
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap"><img src="public/google-play-badge.png" alt="Get it on Google Play" height="60"></a>
+</p>
 
-**Download now on Google Play:** [Lutong Pinoy](https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap)
-
-**Live demo:** [Lutong Pinoy - Demo App](https://lutong-pinoy-demo.vercel.app)
+<p align="center">
+  <strong>Download now on Google Play:</strong> <a href="https://play.google.com/store/apps/details?id=ph.lutongpinoy.ap">Lutong Pinoy</a><br>
+  <strong>Live demo:</strong> <a href="https://lutong-pinoy-demo.vercel.app">Lutong Pinoy - Demo App</a>
+</p>
 
 Lutong Pinoy (`ph.lutongpinoy.ap`) is an offline Filipino recipe and meal-planning app for Android. This repository is its web demo: a browser version of the app's screens, shown inside switchable phone, tablet, and foldable frames, so you can try it without installing anything.
 
